@@ -32,3 +32,9 @@ Find global actions button by title
 ```typescript
 const actions = await activityBar.getGlobalAction('Manage');
 ```
+
+#### Open context menu
+Left click on the activity bar to open the context menu
+```typescript
+const menu = await activityBar.openContextMenu();
+```

@@ -26,3 +26,9 @@ Get the control's/view's title
 ```typescript
 const title = control.getTitle();
 ```
+
+#### Open context menu
+Left click on the control to open the context menu
+```typescript
+const menu = await control.openContextMenu();
+```

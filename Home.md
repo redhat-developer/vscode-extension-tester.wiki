@@ -15,7 +15,7 @@ The first part automates all the steps necessary to launch UI tests of your VSCo
  - Launch the VS Code instance using webdriver
  - Run your tests
 
-Find more about the test setup Link TBD.
+Find more about the test setup [here](https://github.com/jrichter1/vscode-extension-tester/wiki/Test-Setup).
 
 
 ## Page Object APIs

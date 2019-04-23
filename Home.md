@@ -14,6 +14,7 @@ The first part automates all the steps necessary to launch UI tests of your VSCo
  - Package and install your extension into the VS Code instance
  - Launch the VS Code instance using webdriver
  - Run your tests
+
 Find more about the test setup Link TBD.
 
 ### Page Object APIs

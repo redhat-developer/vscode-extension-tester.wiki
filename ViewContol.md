@@ -6,7 +6,7 @@ Import and find the control through activity bar
 import { ActivityBar, ViewControl } from 'vscode-extension-tester';
 ...
 // get view control for Explorer
-const control: ViewControl = await new ActivityBar().getViewControl('Explorer');
+const control: ViewControl = new ActivityBar().getViewControl('Explorer');
 ```
 
 #### Open view

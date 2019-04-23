@@ -1,6 +1,6 @@
 VSCode Extension Tester is integrated with Mocha framework (as such requires Mocha 5.2+ to be present in your extension). To write a simple tests, one would write it just like a standard BDD Mocha test.
 
-This is what a really simple test case might look like. Note that here we are only using pure webdriver. To use the provided page objects, see the page object API.
+This is what a really simple test case might look like. Note that here we are only using pure webdriver. To use the provided page objects, see the [[Page-Object-APIs]].
 ```typescript
 // import the webdriver and the high level browser wrapper
 import { VSBrowser, Webdriver } from 'vscode-extension-tester';

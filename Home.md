@@ -7,7 +7,7 @@ Simply install it into your extension devDependencies to get started:
 
 As such there are two major parts to the project:
 
-### Test Setup
+## Test Setup
 The first part automates all the steps necessary to launch UI tests of your VSCode extension:
  - Download a test instance of VS Code
  - Download the appropriate version of ChromeDriver
@@ -17,7 +17,8 @@ The first part automates all the steps necessary to launch UI tests of your VSCo
 
 Find more about the test setup Link TBD.
 
-### Page Object APIs
+
+## Page Object APIs
 Once your tests are set up and running, you may use the convenient page object API to handle parts of VSCode without sifting through its DOM. Though, if using pure webdriver is preferred, all the webdriver APIs are exported as well.
 
 Find documentation about the Page Object APIs Link TBD

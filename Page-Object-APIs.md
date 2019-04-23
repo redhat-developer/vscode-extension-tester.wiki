@@ -5,7 +5,7 @@ See the individual page object pages below. For complete API reference, look int
 ##### Activity Bar
  - ActionsControl
  - [[ActivityBar]]
- - ViewControl
+ - [[ViewContol]]
 
 ##### Bottom Bar
  - BottomBarPanel

@@ -3,7 +3,7 @@ In order to keep everyone from having to go through the VS Code DOM, which is qu
 See the individual page object pages below. For complete API reference, look into the docs folder in the root of this repository.
 
 ##### Activity Bar
- - ActionsControl
+ - [[ActionsControl]]
  - [[ActivityBar]]
  - [[ViewContol]]
 

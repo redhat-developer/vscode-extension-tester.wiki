@@ -8,7 +8,7 @@ See the individual page object pages below. For complete API reference, look int
  - [[ViewContol]]
 
 ##### Bottom Bar
- - BottomBarPanel
+ - [[BottomBarPanel]]
  - DebugConsoleView
  - ProblemsView
  - OutputView

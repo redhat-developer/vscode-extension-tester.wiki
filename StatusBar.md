@@ -15,7 +15,7 @@ const center = await statusbar.openNotificationsCenter();
 await statusbar.closeNotificationsCenter();
 ```
 
-### Editor Status
+#### Editor Status
 ```typescript
 // open language selection input
 await statusbar.openLanguageSelection();

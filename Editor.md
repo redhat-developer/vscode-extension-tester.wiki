@@ -1,0 +1,55 @@
+![editor](https://user-images.githubusercontent.com/4181232/56643754-81b9ee00-667a-11e9-9c7a-de39f342d676.png)
+
+#### Lookup
+```typescript
+import { Editor, EditorView } from 'vscode-extension-tester';
+...
+// to look up current editor
+const editor = new Editor();
+// to look up an open editor by name
+const editor1 = await new EditorView().openEditorTab('package.json');
+```
+
+#### Text Retrieval
+Note: Most text retrieval and editing actions will make use of the clipboard.
+```typescript
+// get all text
+const text = await editor.getText();
+// get text at a given line number
+const line = await editor.getTextAtLine(1);
+// get number of lines in the document
+const numberOfLines = await editor.getNumberOfLines();
+```
+
+#### Editing Text
+```typescript
+// replace all text with a string
+await editor.setText('my fabulous text');
+// replace text at a given line number
+await editor.setTextAtLine(1, 'my fabulous line');
+// type text starting at given coordinates (line, column)
+await editor.typeText(1, 3, ' absolutely');
+// format the whole document with built-in tools
+await editor.formatDocument();
+```
+
+#### Save Changes
+```typescript
+// find if the editor has changes
+const hasChanges = await editor.isDirty();
+// save the document
+await editor.save();
+```
+
+#### Get Document File Path
+```typescript
+const path = await editor.getFilePath();
+```
+
+#### Content Assist
+```typescript
+// open content assist at current position
+const contentAssist = await editor.toggleContentAssist(true);
+// close content assist
+await editor.toggleContentAssist(false);
+```

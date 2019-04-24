@@ -9,24 +9,24 @@ See the individual page object pages below. For complete API reference, look int
 
 ##### Bottom Bar
  - [[BottomBarPanel]]
- - DebugConsoleView
- - ProblemsView
- - OutputView
- - TerminalView
+ - [[DebugConsoleView]]
+ - [[ProblemsView]]
+ - [[OutputView]]
+ - [[TerminalView]]
 
 ##### Editor
- - ContentAssist
- - Editor
- - EditorView
+ - [[ContentAssist]]
+ - [[Editor]]
+ - [[EditorView]]
 
 ##### Menu
- - ContextMenu
- - ContextMenuItem
+ - [[ContextMenu]]
+ - [[ContextMenuItem]]
 
 ##### Title Bar
- - TitleBar
- - TitleBarItem
- - WindowControls
+ - [[TitleBar]]
+ - [[TitleBarItem]]
+ - [[WindowControls]]
 
 ##### Side Bar
  - SideBarView

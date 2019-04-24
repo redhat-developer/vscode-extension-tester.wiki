@@ -29,14 +29,14 @@ See the individual page object pages below for quick usage guide. For complete A
  - [[WindowControls]]
 
 ##### Side Bar
- - SideBarView
- - ViewContent
- - ViewItem
- - ViewSection
- - ViewTitlePart
+ - [[SideBarView]]
+ - [[ViewContent]]
+ - [[ViewItem]]
+ - [[ViewSection]]
+ - [[ViewTitlePart]]
 
 ##### Status Bar
- - StatusBar
+ - [[StatusBar]]
 
 ##### Workbench
  - Notification

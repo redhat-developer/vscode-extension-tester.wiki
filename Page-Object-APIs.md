@@ -39,7 +39,7 @@ See the individual page object pages below for quick usage guide. For complete A
  - [[StatusBar]]
 
 ##### Workbench
- - Notification
- - NotificationsCenter
- - Workbench
- - Input
+ - [[Notification]]
+ - [[NotificationsCenter]]
+ - [[Workbench]]
+ - [[Input]]

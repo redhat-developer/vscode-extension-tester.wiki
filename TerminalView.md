@@ -14,3 +14,14 @@ const names = await terminalView.getChannelNames();
 // select a terminal from the drop box by name
 await terminalView.selectChannel('Git');
 ```
+
+#### Execute Commands
+```typescript
+await terminalView.executeCommand('git status');
+```
+
+#### Get Text
+Select all text and copy it to a variable. No formatting provided.
+```typescript
+const text = await terminalView.getText();
+```

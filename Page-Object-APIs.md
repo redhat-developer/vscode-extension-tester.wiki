@@ -48,4 +48,4 @@ See the individual page object pages below for quick usage guide. For complete A
 
 ##### Native Dialogs
 There is also a limited support for handling native dialogs done via virtual key presses. If you venture into this territory, make sure the application does not lose focus and you are not touching the keyboard while a native dialog is being handled.
- - [[OpenFolderDialog]]
+ - [[OpenDialog]]

@@ -1,4 +1,4 @@
-Dialog for opening/adding folders into workspace.
+Dialog for opening/adding files and folders into workspace.
 
 #### Initialize
 Since the dialogs are different on each system, you will need to initialize the dialog through ```DialogHandler```.

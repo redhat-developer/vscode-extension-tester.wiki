@@ -5,13 +5,13 @@ Since the dialogs are different on each system, you will need to initialize the 
 ```typescript
 import { DialogHandler } from 'vscode-extension-tester';
 ...
-const dialog = await DialogHandler.getFolderDialog();
+const dialog = await DialogHandler.getOpenDialog();
 ```
 
 #### Select a Folder
 ```typescript
-// navigate to a folder
-await dialog.selectFolder('/my/awesome/folder');
+// navigate to a folder/file
+await dialog.selectPath('/my/awesome/folder');
 // confirm
 await dialog.confirm();
 // or cancel

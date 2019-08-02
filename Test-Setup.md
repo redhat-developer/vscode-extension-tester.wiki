@@ -119,11 +119,13 @@ The same actions are available in the ```ExTester``` class as API:
      * @param vscodeVersion version of VSCode to test against, default latest
      * @param vscodeStream whether to use stable or insiders build, default stable
      * @param testFilesPattern glob pattern for test files to run
+     * @param settings path to a custom vscode settings json file
      */
-    setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undefined, testFilesPattern: string): Promise<void>;
+    setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undefined, testFilesPattern: string, settings?: string): Promise<void>;
     /**
      * Runs the selected test files in VS Code using mocha and webdriver
      * @param testFilesPattern glob pattern for selected test files
+     * @param settings path to a custom vscode settings json file
      */
-    runTests(testFilesPattern: string): void;
+    runTests(testFilesPattern: string, settings?: string): void;
 ```

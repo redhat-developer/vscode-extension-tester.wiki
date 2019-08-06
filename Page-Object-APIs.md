@@ -19,6 +19,7 @@ See the individual page object pages below for quick usage guide. For complete A
  - [[TextEditor]]
  - [[EditorView]]
  - [[SettingsEditor]]
+   - [[Setting]]
 
 ##### Menu
  - [[ContextMenu]]

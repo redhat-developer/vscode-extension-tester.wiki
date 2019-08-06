@@ -2,9 +2,9 @@
 
 #### Open/Lookup
 ```typescript
-import { Editor, ContentAssist } from 'vscode-extension-tester';
+import { TextEditor, ContentAssist } from 'vscode-extension-tester';
 ...
-const contentAssist = await new Editor().toggleContentAssist(true);
+const contentAssist = await new TextEditor().toggleContentAssist(true);
 ```
 
 #### Get Items

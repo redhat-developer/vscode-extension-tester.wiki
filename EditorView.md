@@ -10,7 +10,7 @@ const editorView = new EditorView();
 #### Select an Editor Tab
 ```typescript
 // open editor tab by title
-const editor = await editorView.openEditorTab('package.json');
+const editor = await editorView.openEditor('package.json');
 ```
 
 #### Closing Editors

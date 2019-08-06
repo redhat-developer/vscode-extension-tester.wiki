@@ -2,12 +2,12 @@
 
 #### Lookup
 ```typescript
-import { Editor, EditorView } from 'vscode-extension-tester';
+import { TextEditor, EditorView } from 'vscode-extension-tester';
 ...
 // to look up current editor
-const editor = new Editor();
+const editor = new TextEditor();
 // to look up an open editor by name
-const editor1 = await new EditorView().openEditorTab('package.json');
+const editor1 = await new EditorView().openEditor('package.json');
 ```
 
 #### Text Retrieval

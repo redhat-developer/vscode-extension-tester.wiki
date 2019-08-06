@@ -9,7 +9,7 @@ const settingsEditor = await new Workbench().openSettings();
 ```
 
 #### Find a Setting Item in the Editor
-Search for a setting with a given name and category: 
+Search for a setting with a given name and category, see more about the [[Setting]] object: 
 ```typescript
 // look for a setting named 'Auto Save' under 'Editor' category
 const setting = await settingsEditor.findSetting('Auto Save', 'Editor');

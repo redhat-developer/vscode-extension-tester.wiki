@@ -41,3 +41,9 @@ const commandInput = await workbench.openCommandPrompt();
  uses VS Code's fuzzy search to find the best match */
 await workbench.executeCommand('close workspace');
 ```
+
+#### Settings
+Opening the VSCode Settings editor is also available.
+```typescript
+const settingsEditor = await workbench.openSettings();
+```

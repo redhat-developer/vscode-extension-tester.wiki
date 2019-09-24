@@ -4,7 +4,7 @@ The 'default' tree section, as used in the explorer view. All The behaviour is d
 
 #### Lookup
 ```typescript
-import { SideBarView } from 'vscode-extension-tester';
+import { SideBarView, DefaultTreeSection } from 'vscode-extension-tester';
 ...
 // Type is inferred automatically, the type cast here is used to be more explicit
 const section = await new SideBarView().getContent().getSection('workspace') as DefaultTreeSection;

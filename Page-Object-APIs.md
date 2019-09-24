@@ -35,6 +35,9 @@ See the individual page object pages below for quick usage guide. For complete A
  - [[ViewContent]]
  - [[ViewItem]]
  - [[ViewSection]]
+   - [[DefaultTreeSection]]
+   - [[CustomTreeSection]]
+   - [[ExtensionsViewSection]]
  - [[ViewTitlePart]]
 
 ##### Status Bar

@@ -88,7 +88,7 @@ Options:
 ## Using the API
 The same actions are available in the ```ExTester``` class as API:
 ```typescript
-/**
+    /**
      * Download VSCode of given version and release quality stream
      * @param version version to download, default latest
      * @param quality quality stream, only acceptable values are 'stable' and 'insider', default stable

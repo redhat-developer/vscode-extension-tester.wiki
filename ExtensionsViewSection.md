@@ -33,6 +33,7 @@ await section.openItem('@installed java');
 
 #### ExtensionsViewItem
 ![extension](https://user-images.githubusercontent.com/4181232/65508733-24e48d00-ded1-11e9-9f53-1e47e8d79943.png)
+
 Item representing an extension in the extensions view.
 
 ##### Get information about the extension

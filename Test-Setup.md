@@ -66,8 +66,9 @@ Usage: extest run-tests [options] <testFiles>
 Run the test files specified by a glob pattern
 
 Options:
-  -s, --storage <storage>  Use this folder for all test resources
-  -h, --help               output usage information
+  -s, --storage <storage>              Use this folder for all test resources
+  -o, --code_settings <settings.json>  Path to custom settings for VS Code json file
+  -h, --help                           output usage information
 ```
 
 #### Set up and Run Tests
@@ -78,10 +79,11 @@ Usage: extest setup-and-run [options] <testFiles>
 Perform all setup and run tests specified by glob pattern
 
 Options:
-  -s, --storage <storage>       Use this folder for all test resources
-  -c, --code_version <version>  Version of VSCode to download
-  -t, --type <type>             Type of VSCode release (stable/insider)
-  -h, --help                    output usage information
+  -s, --storage <storage>              Use this folder for all test resources
+  -c, --code_version <version>         Version of VSCode to download
+  -t, --type <type>                    Type of VSCode release (stable/insider)
+  -o, --code_settings <settings.json>  Path to custom settings for VS Code json file
+  -h, --help                           output usage information
 ```
 
 

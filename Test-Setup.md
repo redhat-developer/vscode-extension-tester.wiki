@@ -34,20 +34,21 @@ Options:
 To manually build and install your extension. This step is not necessary to run the tests, since the framework will run the extension directly from source.
 
 ```
-Usage: extest install-vsix [options]
+Usage: cli install-vsix [options]
 
 Install extension from vsix file into test instance of VSCode
 
 Options:
   -s, --storage <storage>  Use this folder for all test resources
   -f, --vsix_file <file>   vsix file containing the extension
+  -y, --yarn               Use yarn to build the extension via vsce instead of npm (default: false)
   -h, --help               output usage information
 ```
 
 #### Perform All Test Setup
 To perform all test setup steps in one command
 ```
-Usage: extest setup-tests [options]
+Usage: cli setup-tests [options]
 
 Set up all necessary requirements for tests to run
 
@@ -55,6 +56,7 @@ Options:
   -s, --storage <storage>       Use this folder for all test resources
   -c, --code_version <version>  Version of VSCode to download
   -t, --type <type>             Type of VSCode release (stable/insider)
+  -y, --yarn                    Use yarn to build the extension via vsce instead of npm (default: false)
   -h, --help                    output usage information
 ```
 
@@ -74,7 +76,7 @@ Options:
 #### Set up and Run Tests
 Perform all test setup and run tests in a single command
 ```
-Usage: extest setup-and-run [options] <testFiles>
+Usage: cli setup-and-run [options] <testFiles>
 
 Perform all setup and run tests specified by glob pattern
 
@@ -83,6 +85,7 @@ Options:
   -c, --code_version <version>         Version of VSCode to download
   -t, --type <type>                    Type of VSCode release (stable/insider)
   -o, --code_settings <settings.json>  Path to custom settings for VS Code json file
+  -y, --yarn                           Use yarn to build the extension via vsce instead of npm (default: false)
   -h, --help                           output usage information
 ```
 
@@ -99,8 +102,12 @@ The same actions are available in the ```ExTester``` class as API:
     /**
      * Install the extension into the test instance of VS Code
      * @param vsixFile path to extension .vsix file. If not set, default vsce path will be used
+     * @param useYarn when true run `vsce package` with the `--yarn` flag
      */
-    installVsix(vsixFile?: string): void;
+    installVsix({ vsixFile, useYarn }?: {
+        vsixFile?: string;
+        useYarn?: boolean;
+    }): void;
     /**
      * Download the matching chromedriver for a given VS Code version
      * @param vscodeVersion selected versio nof VSCode, default latest
@@ -113,8 +120,9 @@ The same actions are available in the ```ExTester``` class as API:
      *
      * @param vscodeVersion version of VSCode to test against, default latest
      * @param vscodeStream whether to use stable or insiders build, default stable
+     * @param useYarn when true run `vsce package` with the `--yarn` flag
      */
-    setupRequirements(vscodeVersion?: string, vscodeStream?: string): Promise<void>;
+    setupRequirements(vscodeVersion?: string, vscodeStream?: string, useYarn?: boolean): Promise<void>;
     /**
      * Performs requirements setup and runs extension tests
      *
@@ -122,8 +130,9 @@ The same actions are available in the ```ExTester``` class as API:
      * @param vscodeStream whether to use stable or insiders build, default stable
      * @param testFilesPattern glob pattern for test files to run
      * @param settings path to a custom vscode settings json file
+     * @param useYarn when true run `vsce package` with the `--yarn` flag
      */
-    setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undefined, testFilesPattern: string, settings?: string): Promise<void>;
+    setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean): Promise<void>;
     /**
      * Runs the selected test files in VS Code using mocha and webdriver
      * @param testFilesPattern glob pattern for selected test files

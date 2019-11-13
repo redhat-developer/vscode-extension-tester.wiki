@@ -24,5 +24,5 @@ const parentMenu = item.getParent();
 
 #### Get Label
 ```typescript
-const label = item.getLabel();
+const label = await item.getLabel();
 ```

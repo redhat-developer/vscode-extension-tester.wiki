@@ -39,7 +39,7 @@ Item representing an extension in the extensions view.
 ##### Get information about the extension
 ```typescript
 // get title
-const title = item.getTitle();
+const title = await item.getTitle();
 
 // get version
 const version = await item.getVersion();

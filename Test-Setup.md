@@ -93,52 +93,52 @@ Options:
 ## Using the API
 The same actions are available in the ```ExTester``` class as API:
 ```typescript
-    /**
-     * Download VSCode of given version and release quality stream
-     * @param version version to download, default latest
-     * @param quality quality stream, only acceptable values are 'stable' and 'insider', default stable
-     */
-    downloadCode(version?: string, quality?: string): Promise<void>;
-    /**
-     * Install the extension into the test instance of VS Code
-     * @param vsixFile path to extension .vsix file. If not set, default vsce path will be used
-     * @param useYarn when true run `vsce package` with the `--yarn` flag
-     */
-    installVsix({ vsixFile, useYarn }?: {
-        vsixFile?: string;
-        useYarn?: boolean;
-    }): void;
-    /**
-     * Download the matching chromedriver for a given VS Code version
-     * @param vscodeVersion selected versio nof VSCode, default latest
-     * @param vscodeStream VSCode release stream, default stable
-     */
-    downloadChromeDriver(vscodeVersion?: string, vscodeStream?: string): Promise<void>;
-    /**
-     * Performs all necessary setup: getting VSCode + ChromeDriver
-     * and packaging/installing extension into the test instance
-     *
-     * @param vscodeVersion version of VSCode to test against, default latest
-     * @param vscodeStream whether to use stable or insiders build, default stable
-     * @param useYarn when true run `vsce package` with the `--yarn` flag
-     */
-    setupRequirements(vscodeVersion?: string, vscodeStream?: string, useYarn?: boolean): Promise<void>;
-    /**
-     * Performs requirements setup and runs extension tests
-     *
-     * @param vscodeVersion version of VSCode to test against, default latest
-     * @param vscodeStream whether to use stable or insiders build, default stable
-     * @param testFilesPattern glob pattern for test files to run
-     * @param settings path to a custom vscode settings json file
-     * @param useYarn when true run `vsce package` with the `--yarn` flag
-     */
-    setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean): Promise<void>;
-    /**
-     * Runs the selected test files in VS Code using mocha and webdriver
-     * @param testFilesPattern glob pattern for selected test files
-     * @param vscodeStream whether to use stable or insiders build, default stable
-     * @param settings path to a custom vscode settings json file
-     * @param vscodeVersion version of VSCode to test against, default latest
-     */
-    runTests(testFilesPattern: string, vscodeVersion?: string, vscodeStream?: string, settings?: string): void;
+/**
+ * Download VSCode of given version and release quality stream
+ * @param version version to download, default latest
+ * @param quality quality stream, only acceptable values are 'stable' and 'insider', default stable
+ */
+downloadCode(version?: string, quality?: string): Promise<void>;
+/**
+ * Install the extension into the test instance of VS Code
+ * @param vsixFile path to extension .vsix file. If not set, default vsce path will be used
+ * @param useYarn when true run `vsce package` with the `--yarn` flag
+ */
+installVsix({ vsixFile, useYarn }?: {
+    vsixFile?: string;
+    useYarn?: boolean;
+}): void;
+/**
+ * Download the matching chromedriver for a given VS Code version
+ * @param vscodeVersion selected versio nof VSCode, default latest
+ * @param vscodeStream VSCode release stream, default stable
+ */
+downloadChromeDriver(vscodeVersion?: string, vscodeStream?: string): Promise<void>;
+/**
+ * Performs all necessary setup: getting VSCode + ChromeDriver
+ * and packaging/installing extension into the test instance
+ *
+ * @param vscodeVersion version of VSCode to test against, default latest
+ * @param vscodeStream whether to use stable or insiders build, default stable
+ * @param useYarn when true run `vsce package` with the `--yarn` flag
+ */
+setupRequirements(vscodeVersion?: string, vscodeStream?: string, useYarn?: boolean): Promise<void>;
+/**
+ * Performs requirements setup and runs extension tests
+ *
+ * @param vscodeVersion version of VSCode to test against, default latest
+ * @param vscodeStream whether to use stable or insiders build, default stable
+ * @param testFilesPattern glob pattern for test files to run
+ * @param settings path to a custom vscode settings json file
+ * @param useYarn when true run `vsce package` with the `--yarn` flag
+ */
+setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean): Promise<void>;
+/**
+ * Runs the selected test files in VS Code using mocha and webdriver
+ * @param testFilesPattern glob pattern for selected test files
+ * @param vscodeStream whether to use stable or insiders build, default stable
+ * @param settings path to a custom vscode settings json file
+ * @param vscodeVersion version of VSCode to test against, default latest
+ */
+runTests(testFilesPattern: string, vscodeVersion?: string, vscodeStream?: string, settings?: string): void;
 ```

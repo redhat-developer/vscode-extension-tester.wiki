@@ -12,7 +12,7 @@ const contentAssist = await new TextEditor().toggleContentAssist(true);
 // find if an item with given label is present
 const hasItem = await contentAssist.hasItem('Get');
 // get an item by label
-const item = contentAssist.getItem('Get');
+const item = await contentAssist.getItem('Get');
 // get all visible items
 const items = await contentAssist.getItems();
 ```

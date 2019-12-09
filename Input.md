@@ -2,6 +2,8 @@
 
 There are two types of input boxes in VS Code: 'quick input' and 'quick open'. They can both be made to look the same, have nearly the same functionality, but different DOM. Hence each is handled by a different page object. Make sure you look for the correct type, otherwise you will likely receive a lookup error.
 
+Another caveat of an input box in VS Code is that unless it has already been opened, the underlying DOM element does not exist. This may result in lookup errors when using the constructor to search for input boxes. Instead, we recommend using the static `create` method that will safely wait for the element to appear.
+
 ### InputBox
 This is the page object for the plain and simple input box you either put some text into, or just pick from the quick pick selection.
 
@@ -10,6 +12,10 @@ There are no methods that explicitly open and return a handle to an input box. S
 ```typescript
 import { InputBox } from 'vscode-extension-tester';
 ...
+// safe way to find an inputbox
+const input = InputBox.create();
+
+// only use when manually waiting for the element, or when inputbox has already been opened
 const input = new InputBox();
 ```
 
@@ -26,6 +32,10 @@ Analogically to quick input, this is the page object handling quick open box. Th
 ```typescript
 import { QuickOpenBox } from 'vscode-extension-tester';
 ...
+// safe way to find a quickopenbox
+const input = QuickOpenBox.create();
+
+// only use when manually waiting for the element, or when quickopenbox has already been opened
 const input = new QuickOpenBox();
 ```
 

@@ -63,13 +63,16 @@ Options:
 #### Run Tests
 To run test files
 ```
-Usage: extest run-tests [options] <testFiles>
+Usage: cli run-tests [options] <testFiles>
 
 Run the test files specified by a glob pattern
 
 Options:
   -s, --storage <storage>              Use this folder for all test resources
+  -c, --code_version <version>         Version of VSCode to be used
+  -t, --type <type>                    Type of VSCode release (stable/insider)
   -o, --code_settings <settings.json>  Path to custom settings for VS Code json file
+  -u, --uninstall_extension            Uninstall the extension after the test run (default: false)
   -h, --help                           output usage information
 ```
 
@@ -86,6 +89,7 @@ Options:
   -t, --type <type>                    Type of VSCode release (stable/insider)
   -o, --code_settings <settings.json>  Path to custom settings for VS Code json file
   -y, --yarn                           Use yarn to build the extension via vsce instead of npm (default: false)
+  -u, --uninstall_extension            Uninstall the extension after the test run (default: false)
   -h, --help                           output usage information
 ```
 
@@ -131,14 +135,16 @@ setupRequirements(vscodeVersion?: string, vscodeStream?: string, useYarn?: boole
  * @param testFilesPattern glob pattern for test files to run
  * @param settings path to a custom vscode settings json file
  * @param useYarn when true run `vsce package` with the `--yarn` flag
+ * @param cleanup true to uninstall the tested extension after the run, false otherwise
  */
-setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean): Promise<void>;
+setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean, cleanup?: boolean): Promise<void>;
 /**
  * Runs the selected test files in VS Code using mocha and webdriver
  * @param testFilesPattern glob pattern for selected test files
  * @param vscodeStream whether to use stable or insiders build, default stable
  * @param settings path to a custom vscode settings json file
  * @param vscodeVersion version of VSCode to test against, default latest
+ * @param cleanup true to uninstall the tested extension after the run, false otherwise
  */
-runTests(testFilesPattern: string, vscodeVersion?: string, vscodeStream?: string, settings?: string): void;
+runTests(testFilesPattern: string, vscodeVersion?: string, vscodeStream?: string, settings?: string, cleanup?: boolean): Promise<void>;
 ```

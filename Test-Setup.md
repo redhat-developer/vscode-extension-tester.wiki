@@ -73,6 +73,7 @@ Options:
   -t, --type <type>                    Type of VSCode release (stable/insider)
   -o, --code_settings <settings.json>  Path to custom settings for VS Code json file
   -u, --uninstall_extension            Uninstall the extension after the test run (default: false)
+  -m, --mocha_config                   Path to Mocha configuration file
   -h, --help                           output usage information
 ```
 
@@ -90,6 +91,7 @@ Options:
   -o, --code_settings <settings.json>  Path to custom settings for VS Code json file
   -y, --yarn                           Use yarn to build the extension via vsce instead of npm (default: false)
   -u, --uninstall_extension            Uninstall the extension after the test run (default: false)
+  -m, --mocha_config <mocharc.js>      Path to Mocha configuration file
   -h, --help                           output usage information
 ```
 
@@ -137,7 +139,7 @@ setupRequirements(vscodeVersion?: string, vscodeStream?: string, useYarn?: boole
  * @param useYarn when true run `vsce package` with the `--yarn` flag
  * @param cleanup true to uninstall the tested extension after the run, false otherwise
  */
-setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean, cleanup?: boolean): Promise<void>;
+setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean, cleanup?: boolean, config?: string): Promise<void>;
 /**
  * Runs the selected test files in VS Code using mocha and webdriver
  * @param testFilesPattern glob pattern for selected test files
@@ -146,5 +148,5 @@ setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undef
  * @param vscodeVersion version of VSCode to test against, default latest
  * @param cleanup true to uninstall the tested extension after the run, false otherwise
  */
-runTests(testFilesPattern: string, vscodeVersion?: string, vscodeStream?: string, settings?: string, cleanup?: boolean): Promise<void>;
+runTests(testFilesPattern: string, vscodeVersion?: string, vscodeStream?: string, settings?: string, cleanup?: boolean, config?: string): Promise<void>;
 ```

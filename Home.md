@@ -15,7 +15,10 @@ The first part automates all the steps necessary to launch UI tests of your VSCo
  - Launch the VS Code instance using webdriver
  - Run your tests
 
-Find more about the test setup: [[Test-Setup]].
+Find more about the test setup: [[Test-Setup]]
+
+See how to change the Mocha test runner configuration: [[Mocha-Configuration]]
+
 Once the setup is complete, check out the sample test file: [[Writing-Simple-Tests]].
 
 ***

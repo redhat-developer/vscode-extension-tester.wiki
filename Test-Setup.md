@@ -39,10 +39,11 @@ Usage: cli install-vsix [options]
 Install extension from vsix file into test instance of VSCode
 
 Options:
-  -s, --storage <storage>  Use this folder for all test resources
-  -f, --vsix_file <file>   vsix file containing the extension
-  -y, --yarn               Use yarn to build the extension via vsce instead of npm (default: false)
-  -h, --help               output usage information
+  -s, --storage <storage>                      Use this folder for all test resources
+  -e, --extensions_dir <extensions_directory>  VSCode will use this directory for managing extensions
+  -f, --vsix_file <file>                       path/URL to vsix file containing the extension
+  -y, --yarn                                   Use yarn to build the extension via vsce instead of npm (default: false)
+  -h, --help                                   output usage information
 ```
 
 #### Perform All Test Setup
@@ -53,11 +54,12 @@ Usage: cli setup-tests [options]
 Set up all necessary requirements for tests to run
 
 Options:
-  -s, --storage <storage>       Use this folder for all test resources
-  -c, --code_version <version>  Version of VSCode to download
-  -t, --type <type>             Type of VSCode release (stable/insider)
-  -y, --yarn                    Use yarn to build the extension via vsce instead of npm (default: false)
-  -h, --help                    output usage information
+  -s, --storage <storage>                      Use this folder for all test resources
+  -e, --extensions_dir <extensions_directory>  VSCode will use this directory for managing extensions
+  -c, --code_version <version>                 Version of VSCode to download
+  -t, --type <type>                            Type of VSCode release (stable/insider)
+  -y, --yarn                                   Use yarn to build the extension via vsce instead of npm (default: false)
+  -h, --help                                   output usage information
 ```
 
 #### Run Tests
@@ -68,13 +70,14 @@ Usage: cli run-tests [options] <testFiles>
 Run the test files specified by a glob pattern
 
 Options:
-  -s, --storage <storage>              Use this folder for all test resources
-  -c, --code_version <version>         Version of VSCode to be used
-  -t, --type <type>                    Type of VSCode release (stable/insider)
-  -o, --code_settings <settings.json>  Path to custom settings for VS Code json file
-  -u, --uninstall_extension            Uninstall the extension after the test run (default: false)
-  -m, --mocha_config                   Path to Mocha configuration file
-  -h, --help                           output usage information
+  -s, --storage <storage>                      Use this folder for all test resources
+  -e, --extensions_dir <extensions_directory>  VSCode will use this directory for managing extensions
+  -c, --code_version <version>                 Version of VSCode to be used
+  -t, --type <type>                            Type of VSCode release (stable/insider)
+  -o, --code_settings <settings.json>          Path to custom settings for VS Code json file
+  -u, --uninstall_extension                    Uninstall the extension after the test run (default: false)
+  -m, --mocha_config                           Path to Mocha configuration file
+  -h, --help                                   output usage information
 ```
 
 #### Set up and Run Tests
@@ -85,14 +88,15 @@ Usage: cli setup-and-run [options] <testFiles>
 Perform all setup and run tests specified by glob pattern
 
 Options:
-  -s, --storage <storage>              Use this folder for all test resources
-  -c, --code_version <version>         Version of VSCode to download
-  -t, --type <type>                    Type of VSCode release (stable/insider)
-  -o, --code_settings <settings.json>  Path to custom settings for VS Code json file
-  -y, --yarn                           Use yarn to build the extension via vsce instead of npm (default: false)
-  -u, --uninstall_extension            Uninstall the extension after the test run (default: false)
-  -m, --mocha_config <mocharc.js>      Path to Mocha configuration file
-  -h, --help                           output usage information
+  -s, --storage <storage>                      Use this folder for all test resources
+  -e, --extensions_dir <extensions_directory>  VSCode will use this directory for managing extensions
+  -c, --code_version <version>                 Version of VSCode to download
+  -t, --type <type>                            Type of VSCode release (stable/insider)
+  -o, --code_settings <settings.json>          Path to custom settings for VS Code json file
+  -y, --yarn                                   Use yarn to build the extension via vsce instead of npm (default: false)
+  -u, --uninstall_extension                    Uninstall the extension after the test run (default: false)
+  -m, --mocha_config <mocharc.js>              Path to Mocha configuration file
+  -h, --help                                   output usage information
 ```
 
 
@@ -113,7 +117,7 @@ downloadCode(version?: string, quality?: string): Promise<void>;
 installVsix({ vsixFile, useYarn }?: {
     vsixFile?: string;
     useYarn?: boolean;
-}): void;
+}): Promise<void>;
 /**
  * Download the matching chromedriver for a given VS Code version
  * @param vscodeVersion selected versio nof VSCode, default latest

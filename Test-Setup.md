@@ -27,14 +27,15 @@ Download ChromeDriver binary
 Options:
   -s, --storage <storage>       Use this folder for all test resources
   -c, --code_version <version>  Version of VSCode you want to run with the CromeDriver
-  -h, --help                    output usage information
+  -t, --type <type>             Type of VSCode release (stable/insider)
+  -h, --help                    display help for command
 ```
 
 #### Build and Install Extension from vsix
 To manually build and install your extension. This step is not necessary to run the tests, since the framework will run the extension directly from source.
 
 ```
-Usage: cli install-vsix [options]
+Usage: extest install-vsix [options]
 
 Install extension from vsix file into test instance of VSCode
 
@@ -43,13 +44,15 @@ Options:
   -e, --extensions_dir <extensions_directory>  VSCode will use this directory for managing extensions
   -f, --vsix_file <file>                       path/URL to vsix file containing the extension
   -y, --yarn                                   Use yarn to build the extension via vsce instead of npm (default: false)
-  -h, --help                                   output usage information
+  -t, --type <type>                            Type of VSCode release (stable/insider)
+  -h, --help                                   display help for command
+
 ```
 
 #### Perform All Test Setup
 To perform all test setup steps in one command
 ```
-Usage: cli setup-tests [options]
+Usage: extest setup-tests [options]
 
 Set up all necessary requirements for tests to run
 
@@ -59,13 +62,14 @@ Options:
   -c, --code_version <version>                 Version of VSCode to download
   -t, --type <type>                            Type of VSCode release (stable/insider)
   -y, --yarn                                   Use yarn to build the extension via vsce instead of npm (default: false)
-  -h, --help                                   output usage information
+  -h, --help                                   display help for command
+
 ```
 
 #### Run Tests
 To run test files
 ```
-Usage: cli run-tests [options] <testFiles>
+Usage: extest run-tests [options] <testFiles>
 
 Run the test files specified by a glob pattern
 
@@ -77,13 +81,14 @@ Options:
   -o, --code_settings <settings.json>          Path to custom settings for VS Code json file
   -u, --uninstall_extension                    Uninstall the extension after the test run (default: false)
   -m, --mocha_config                           Path to Mocha configuration file
-  -h, --help                                   output usage information
+  -h, --help                                   display help for command
+
 ```
 
 #### Set up and Run Tests
 Perform all test setup and run tests in a single command
 ```
-Usage: cli setup-and-run [options] <testFiles>
+Usage: extest setup-and-run [options] <testFiles>
 
 Perform all setup and run tests specified by glob pattern
 
@@ -96,7 +101,8 @@ Options:
   -y, --yarn                                   Use yarn to build the extension via vsce instead of npm (default: false)
   -u, --uninstall_extension                    Uninstall the extension after the test run (default: false)
   -m, --mocha_config <mocharc.js>              Path to Mocha configuration file
-  -h, --help                                   output usage information
+  -h, --help                                   display help for command
+
 ```
 
 
@@ -104,11 +110,17 @@ Options:
 The same actions are available in the ```ExTester``` class as API:
 ```typescript
 /**
+ * Construct new instance of ExTester
+ * @param storageFolder folder to store all test data/binaries into, default './test-resources'
+ * @param releaseType type of VS Code release (stable/insider), default stable
+ * @param extensionsDir folder to store extensions data into, default '$USERHOME/.vscode'
+ */
+constructor(storageFolder?: string, releaseType?: ReleaseQuality, extensionsDir?: string);
+/**
  * Download VSCode of given version and release quality stream
  * @param version version to download, default latest
- * @param quality quality stream, only acceptable values are 'stable' and 'insider', default stable
  */
-downloadCode(version?: string, quality?: string): Promise<void>;
+downloadCode(version?: string): Promise<void>;
 /**
  * Install the extension into the test instance of VS Code
  * @param vsixFile path to extension .vsix file. If not set, default vsce path will be used
@@ -121,36 +133,32 @@ installVsix({ vsixFile, useYarn }?: {
 /**
  * Download the matching chromedriver for a given VS Code version
  * @param vscodeVersion selected versio nof VSCode, default latest
- * @param vscodeStream VSCode release stream, default stable
  */
-downloadChromeDriver(vscodeVersion?: string, vscodeStream?: string): Promise<void>;
+downloadChromeDriver(vscodeVersion?: string): Promise<void>;
 /**
  * Performs all necessary setup: getting VSCode + ChromeDriver
  * and packaging/installing extension into the test instance
  *
  * @param vscodeVersion version of VSCode to test against, default latest
- * @param vscodeStream whether to use stable or insiders build, default stable
  * @param useYarn when true run `vsce package` with the `--yarn` flag
  */
-setupRequirements(vscodeVersion?: string, vscodeStream?: string, useYarn?: boolean): Promise<void>;
+setupRequirements(vscodeVersion?: string, useYarn?: boolean): Promise<void>;
 /**
  * Performs requirements setup and runs extension tests
  *
  * @param vscodeVersion version of VSCode to test against, default latest
- * @param vscodeStream whether to use stable or insiders build, default stable
  * @param testFilesPattern glob pattern for test files to run
  * @param settings path to a custom vscode settings json file
  * @param useYarn when true run `vsce package` with the `--yarn` flag
  * @param cleanup true to uninstall the tested extension after the run, false otherwise
  */
-setupAndRunTests(vscodeVersion: string | undefined, vscodeStream: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean, cleanup?: boolean, config?: string): Promise<void>;
+setupAndRunTests(vscodeVersion: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean, cleanup?: boolean, config?: string): Promise<void>;
 /**
  * Runs the selected test files in VS Code using mocha and webdriver
  * @param testFilesPattern glob pattern for selected test files
- * @param vscodeStream whether to use stable or insiders build, default stable
  * @param settings path to a custom vscode settings json file
  * @param vscodeVersion version of VSCode to test against, default latest
  * @param cleanup true to uninstall the tested extension after the run, false otherwise
  */
-runTests(testFilesPattern: string, vscodeVersion?: string, vscodeStream?: string, settings?: string, cleanup?: boolean, config?: string): Promise<void>;
+runTests(testFilesPattern: string, vscodeVersion?: string, settings?: string, cleanup?: boolean, config?: string): Promise<void>;
 ```

@@ -26,6 +26,8 @@ const message = await input.getMessage();
 ```
 
 ### QuickOpenBox
+**As of VS Code 1.44.0, QuickOpenBox is no longer in use. InputBox is used exclusively.**
+
 Analogically to quick input, this is the page object handling quick open box. This type of input is usually used to (apart from other functions) open files or folders. The command prompt is also built on this element.
 
 #### Lookup

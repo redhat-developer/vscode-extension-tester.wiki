@@ -20,4 +20,4 @@ Change the `args` to fit your needs. Note the usage of `--mocha_config`, this is
 We recommend using separate mocha configuration files for running, and debugging the tests, so you can globally control timeouts for each. Be aware that using per-test case timeout will override the global settings.
 
 To learn more about mocha configuration, check [[Mocha-Configuration]].
-An example debugging setup can be found in [[helloworld-sample]](sample-projects/helloworld-sample).
+An example debugging setup can be found in [helloworld-sample](sample-projects/helloworld-sample).

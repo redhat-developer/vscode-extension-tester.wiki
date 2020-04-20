@@ -21,6 +21,8 @@ See how to change the Mocha test runner configuration: [[Mocha-Configuration]]
 
 Once the setup is complete, check out the sample test file: [[Writing-Simple-Tests]].
 
+Debugging UI tests from VSCode: [[Debugging-Tests]]
+
 ***
 
 

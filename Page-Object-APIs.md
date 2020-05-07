@@ -54,7 +54,9 @@ See the individual page object pages below for quick usage guide. For complete A
 ***
 
 ##### Native Dialogs
-There is also a limited support for handling native dialogs done via virtual key presses. If you venture into this territory, make sure the application does not lose focus and you are not touching the keyboard while a native dialog is being handled.
+There is also a limited support for handling native dialogs done via virtual key presses. This requires installing the module `vscode-extension-tester-native` alongside the main extension tester package.
+
+If you venture into this territory, make sure the application does not lose focus and you are not touching the keyboard while a native dialog is being handled.
  - [[OpenDialog]]
 
 Extest now also contributes new commands to open files or folders without using native dialogs. If you simply need either open, we recommend using the commands instead of the open dialog for increased stability. Learn more about opening files and folders [here](https://github.com/redhat-developer/vscode-extension-tester/wiki#opening-files-and-folders).

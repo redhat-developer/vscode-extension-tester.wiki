@@ -71,7 +71,7 @@ const tabs = await editorView.getOpenTabs();
 const active = await editorView.getActiveTab();
 ```
 
-From an Editor instance:
+From an `Editor` instance:
 ```typescript
 const editor = await editorView.openEditor('Index.d.ts');
 const etab = await editorView.getTab();

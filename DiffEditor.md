@@ -6,7 +6,7 @@
 const diffEditor1 = await new EditorView().openEditor('editorTitle');
 
 // directly
-const diffEditor2 = new DiffEditor(new EdiotrView(), 'editorTitle');
+const diffEditor2 = new DiffEditor(new EdiotrView());
 ```
 
 #### Working with the Contents

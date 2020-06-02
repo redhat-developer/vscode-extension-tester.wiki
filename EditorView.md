@@ -55,3 +55,34 @@ const group = await editorView.getEditorGroup(1);
 // get handles for all editor groups in an array
 const groups = await editorView.getEditorGroups();
 ```
+
+### Editor Tabs
+Another way to handle open editors is using the editor tabs. For that we have the `EditorTab` page object.
+
+#### Lookup
+There are two basic ways to get `EditorTab` objects, through `EditorView`/`EditorGroup`:
+```typescript
+// using EditorView, the same principle applies to EditorGroup
+// get tab by title from the first group
+const tab = await editorView.getTabByTitle('Index.d.ts');
+// get all open tabs in a list
+const tabs = await editorView.getOpenTabs();
+// get the active tab (or undefined if none is active)
+const active = await editorView.getActiveTab();
+```
+
+From an Editor instance:
+```typescript
+const editor = await editorView.openEditor('Index.d.ts');
+const etab = await editorView.getTab();
+```
+
+#### Actions
+```typescript
+// get the tab title
+const title = await tab.getTitle();
+// select the tab
+await tab.select();
+// open the tab context menu
+const menu = await tab.openContextMenu();
+```

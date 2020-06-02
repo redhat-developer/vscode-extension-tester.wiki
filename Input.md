@@ -60,9 +60,12 @@ await input.confirm();
 await input.cancel();
 // get quick pick options
 const picks = await input.getQuickPicks();
-// select a quick pick item by text or index
+// search for a quick pick item by text or index and click it (includes scrolling if item is not visible)
 await input.selectQuickPick(1);
 await input.selectQuickPick('Input.d.ts');
+// search for a quick pick item and get a handle for it (includes scrolling if item is not visible)
+const pick = await input.findQuickPick(1);
+const pick2 = await input.findQuickPick('Input.d.ts');
 ```
 
 #### Progress

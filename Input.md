@@ -74,6 +74,15 @@ const pick2 = await input.findQuickPick('Input.d.ts');
 const hasProgress = await input.hasProgress();
 ```
 
+#### Title Bar
+An input box can have its own title bar for the multi step flow
+```typescript
+// get the current title, returns undefined if no title bar is present
+const title = await input.getTitle();
+// click the back button from the title bar
+await input.back();
+```
+
 ### QuickPickItem
 Page objects retrieved when calling ```getQuickPick```
 ```typescript

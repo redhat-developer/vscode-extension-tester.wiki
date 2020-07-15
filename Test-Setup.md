@@ -62,6 +62,7 @@ Options:
   -c, --code_version <version>                 Version of VSCode to download
   -t, --type <type>                            Type of VSCode release (stable/insider)
   -y, --yarn                                   Use yarn to build the extension via vsce instead of npm (default: false)
+  -i, --install_dependencies                   Automatically install extensions your extension depends on (default: false)
   -h, --help                                   display help for command
 
 ```
@@ -101,6 +102,7 @@ Options:
   -y, --yarn                                   Use yarn to build the extension via vsce instead of npm (default: false)
   -u, --uninstall_extension                    Uninstall the extension after the test run (default: false)
   -m, --mocha_config <mocharc.js>              Path to Mocha configuration file
+  -i, --install_dependencies                   Automatically install extensions your extension depends on (default: false)
   -h, --help                                   display help for command
 
 ```

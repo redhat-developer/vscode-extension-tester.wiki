@@ -143,8 +143,9 @@ downloadChromeDriver(vscodeVersion?: string): Promise<void>;
  *
  * @param vscodeVersion version of VSCode to test against, default latest
  * @param useYarn when true run `vsce package` with the `--yarn` flag
+ * @param installDependencies when true, also install all extensions the tested extension depends on
  */
-setupRequirements(vscodeVersion?: string, useYarn?: boolean): Promise<void>;
+setupRequirements(vscodeVersion?: string, useYarn?: boolean, installDependencies?: boolean): Promise<void>;
 /**
  * Performs requirements setup and runs extension tests
  *
@@ -153,8 +154,9 @@ setupRequirements(vscodeVersion?: string, useYarn?: boolean): Promise<void>;
  * @param settings path to a custom vscode settings json file
  * @param useYarn when true run `vsce package` with the `--yarn` flag
  * @param cleanup true to uninstall the tested extension after the run, false otherwise
+ * @param installDependencies when true, also install all extensions the tested extension depends on
  */
-setupAndRunTests(vscodeVersion: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean, cleanup?: boolean, config?: string): Promise<void>;
+setupAndRunTests(vscodeVersion: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean, cleanup?: boolean, config?: string, installDependencies?: boolean): Promise<void>;
 /**
  * Runs the selected test files in VS Code using mocha and webdriver
  * @param testFilesPattern glob pattern for selected test files

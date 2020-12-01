@@ -111,12 +111,6 @@ Options:
 ## Using the API
 The same actions are available in the ```ExTester``` class as API:
 ```typescript
-/**
- * Construct new instance of ExTester
- * @param storageFolder folder to store all test data/binaries into, default './test-resources'
- * @param releaseType type of VS Code release (stable/insider), default stable
- * @param extensionsDir folder to store extensions data into, default '$USERHOME/.vscode'
- */
 constructor(storageFolder?: string, releaseType?: ReleaseQuality, extensionsDir?: string);
 /**
  * Download VSCode of given version and release quality stream
@@ -133,6 +127,11 @@ installVsix({ vsixFile, useYarn }?: {
     useYarn?: boolean;
 }): Promise<void>;
 /**
+ * Install an extension from VS Code marketplace into the test instance
+ * @param id id of the extension to install
+ */
+installFromMarketplace(id: string): Promise<void>;
+/**
  * Download the matching chromedriver for a given VS Code version
  * @param vscodeVersion selected versio nof VSCode, default latest
  */
@@ -143,7 +142,6 @@ downloadChromeDriver(vscodeVersion?: string): Promise<void>;
  *
  * @param vscodeVersion version of VSCode to test against, default latest
  * @param useYarn when true run `vsce package` with the `--yarn` flag
- * @param installDependencies when true, also install all extensions the tested extension depends on
  */
 setupRequirements(vscodeVersion?: string, useYarn?: boolean, installDependencies?: boolean): Promise<void>;
 /**
@@ -154,15 +152,18 @@ setupRequirements(vscodeVersion?: string, useYarn?: boolean, installDependencies
  * @param settings path to a custom vscode settings json file
  * @param useYarn when true run `vsce package` with the `--yarn` flag
  * @param cleanup true to uninstall the tested extension after the run, false otherwise
- * @param installDependencies when true, also install all extensions the tested extension depends on
+ *
+ * @returns Promise resolving to the mocha process exit code - 0 for no failures, 1 otherwise
  */
-setupAndRunTests(vscodeVersion: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean, cleanup?: boolean, config?: string, installDependencies?: boolean): Promise<void>;
+setupAndRunTests(vscodeVersion: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean, cleanup?: boolean, config?: string, installDependencies?: boolean, logLevel?: string): Promise<number>;
 /**
  * Runs the selected test files in VS Code using mocha and webdriver
  * @param testFilesPattern glob pattern for selected test files
  * @param settings path to a custom vscode settings json file
  * @param vscodeVersion version of VSCode to test against, default latest
  * @param cleanup true to uninstall the tested extension after the run, false otherwise
+ *
+ * @returns Promise resolving to the mocha process exit code - 0 for no failures, 1 otherwise
  */
-runTests(testFilesPattern: string, vscodeVersion?: string, settings?: string, cleanup?: boolean, config?: string): Promise<void>;
+runTests(testFilesPattern: string, vscodeVersion?: string, settings?: string, cleanup?: boolean, config?: string, logLevel?: string): Promise<number>;
 ```

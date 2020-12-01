@@ -49,6 +49,22 @@ Options:
 
 ```
 
+#### Install Extensions from Marketplace
+To also install arbitrary extensions by ID into your test instance.
+```
+Usage: extest install-from-marketplace [options] <id> [ids...]
+
+Install extension from marketplace with given <id> into test instance of VSCode
+
+Options:
+  -s, --storage <storage>                      Use this folder for all test resources
+  -e, --extensions_dir <extensions_directory>  VSCode will use this directory for managing extensions
+  -t, --type <type>                            Type of VSCode release (stable/insider)
+  -h, --help                                   display help for command
+
+```
+
+
 #### Perform All Test Setup
 To perform all test setup steps in one command
 ```
@@ -82,8 +98,8 @@ Options:
   -o, --code_settings <settings.json>          Path to custom settings for VS Code json file
   -u, --uninstall_extension                    Uninstall the extension after the test run (default: false)
   -m, --mocha_config                           Path to Mocha configuration file
+  -l, --log_level <level>                      Log messages from webdriver with a given level (default: "info")
   -h, --help                                   display help for command
-
 ```
 
 #### Set up and Run Tests
@@ -103,6 +119,7 @@ Options:
   -u, --uninstall_extension                    Uninstall the extension after the test run (default: false)
   -m, --mocha_config <mocharc.js>              Path to Mocha configuration file
   -i, --install_dependencies                   Automatically install extensions your extension depends on (default: false)
+  -l, --log_level <level>                      Log messages from webdriver with a given level (default: "info")
   -h, --help                                   display help for command
 
 ```

@@ -11,7 +11,9 @@ const item = await viewSection.findItem('package.json');
 ```typescript
 // get item's label
 const label = item.getLabel()
-// find if item has children
+// find if the item can be expanded
+const isExpandable = await item.isExpandable();
+// try to expand the item and find if it has children
 const isParent = await item.hasChildren();
 // find if item is expanded
 const isExpanded = await item.isExpanded();
@@ -19,4 +21,6 @@ const isExpanded = await item.isExpanded();
 await item.collapse();
 // select the item and get its children if it ends up expanded, otherwise get an empty array
 const children = await item.select();
+// get the tooltip if present
+const tooltip = await item.getTooltip();
 ```

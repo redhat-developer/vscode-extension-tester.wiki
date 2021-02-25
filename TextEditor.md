@@ -31,6 +31,8 @@ await editor.setTextAtLine(1, 'my fabulous line');
 await editor.typeText(1, 3, ' absolutely');
 // format the whole document with built-in tools
 await editor.formatDocument();
+// get the current cursor coordinates as number array [x,y]
+const coords = await editor.getCoordinates();
 ```
 
 #### Save Changes

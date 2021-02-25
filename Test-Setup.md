@@ -97,9 +97,10 @@ Options:
   -t, --type <type>                            Type of VSCode release (stable/insider)
   -o, --code_settings <settings.json>          Path to custom settings for VS Code json file
   -u, --uninstall_extension                    Uninstall the extension after the test run (default: false)
-  -m, --mocha_config                           Path to Mocha configuration file
-  -l, --log_level <level>                      Log messages from webdriver with a given level (default: "info")
+  -m, --mocha_config <mocharc.js>              Path to Mocha configuration file
+  -l, --log_level <level>                      Log messages from webdriver with a given level (default: "Info")
   -h, --help                                   display help for command
+
 ```
 
 #### Set up and Run Tests

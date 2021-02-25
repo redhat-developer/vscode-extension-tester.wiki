@@ -141,6 +141,25 @@ export declare const DEFAULT_SETUP_OPTIONS: {
     installDependencies: boolean;
 };
 
+export interface RunOptions {
+    /** version of VSCode to test against, defaults to latest */
+    vscodeVersion?: string;
+    /** path to custom settings json file */
+    settings?: string;
+    /** remove the extension's directory as well (if present) */
+    cleanup?: boolean;
+    /** path to a custom mocha configuration file */
+    config?: string;
+    /** logging level of the webdriver */
+    logLevel?: VSBrowserLogLevel;
+}
+/** defaults for the [[RunOptions]] */
+export declare const DEFAULT_RUN_OPTIONS: {
+    vscodeVersion: string;
+    settings: string;
+    logLevel: VSBrowserLogLevel;
+};
+
 /**
  * VSCode Extension Tester
  */

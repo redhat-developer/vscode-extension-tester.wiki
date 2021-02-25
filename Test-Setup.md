@@ -128,59 +128,75 @@ Options:
 ## Using the API
 The same actions are available in the ```ExTester``` class as API:
 ```typescript
-constructor(storageFolder?: string, releaseType?: ReleaseQuality, extensionsDir?: string);
-/**
- * Download VSCode of given version and release quality stream
- * @param version version to download, default latest
- */
-downloadCode(version?: string): Promise<void>;
-/**
- * Install the extension into the test instance of VS Code
- * @param vsixFile path to extension .vsix file. If not set, default vsce path will be used
- * @param useYarn when true run `vsce package` with the `--yarn` flag
- */
-installVsix({ vsixFile, useYarn }?: {
-    vsixFile?: string;
+export interface SetupOptions {
+    /** version of VSCode to test against, defaults to latest */
+    vscodeVersion?: string;
+    /** when true run `vsce package` with the `--yarn` flag */
     useYarn?: boolean;
-}): Promise<void>;
+    /** install the extension's dependencies from the marketplace. Defaults to `false`. */
+    installDependencies?: boolean;
+}
+export declare const DEFAULT_SETUP_OPTIONS: {
+    vscodeVersion: string;
+    installDependencies: boolean;
+};
+
 /**
- * Install an extension from VS Code marketplace into the test instance
- * @param id id of the extension to install
+ * VSCode Extension Tester
  */
-installFromMarketplace(id: string): Promise<void>;
-/**
- * Download the matching chromedriver for a given VS Code version
- * @param vscodeVersion selected versio nof VSCode, default latest
- */
-downloadChromeDriver(vscodeVersion?: string): Promise<void>;
-/**
- * Performs all necessary setup: getting VSCode + ChromeDriver
- * and packaging/installing extension into the test instance
- *
- * @param vscodeVersion version of VSCode to test against, default latest
- * @param useYarn when true run `vsce package` with the `--yarn` flag
- */
-setupRequirements(vscodeVersion?: string, useYarn?: boolean, installDependencies?: boolean): Promise<void>;
-/**
- * Performs requirements setup and runs extension tests
- *
- * @param vscodeVersion version of VSCode to test against, default latest
- * @param testFilesPattern glob pattern for test files to run
- * @param settings path to a custom vscode settings json file
- * @param useYarn when true run `vsce package` with the `--yarn` flag
- * @param cleanup true to uninstall the tested extension after the run, false otherwise
- *
- * @returns Promise resolving to the mocha process exit code - 0 for no failures, 1 otherwise
- */
-setupAndRunTests(vscodeVersion: string | undefined, testFilesPattern: string, settings?: string, useYarn?: boolean, cleanup?: boolean, config?: string, installDependencies?: boolean, logLevel?: string): Promise<number>;
-/**
- * Runs the selected test files in VS Code using mocha and webdriver
- * @param testFilesPattern glob pattern for selected test files
- * @param settings path to a custom vscode settings json file
- * @param vscodeVersion version of VSCode to test against, default latest
- * @param cleanup true to uninstall the tested extension after the run, false otherwise
- *
- * @returns Promise resolving to the mocha process exit code - 0 for no failures, 1 otherwise
- */
-runTests(testFilesPattern: string, vscodeVersion?: string, settings?: string, cleanup?: boolean, config?: string, logLevel?: string): Promise<number>;
+export declare class ExTester {
+    private code;
+    private chrome;
+    constructor(storageFolder?: string, releaseType?: ReleaseQuality, extensionsDir?: string);
+    /**
+     * Download VSCode of given version and release quality stream
+     * @param version version to download, default latest
+     */
+    downloadCode(version?: string): Promise<void>;
+    /**
+     * Install the extension into the test instance of VS Code
+     * @param vsixFile path to extension .vsix file. If not set, default vsce path will be used
+     * @param useYarn when true run `vsce package` with the `--yarn` flag
+     */
+    installVsix({ vsixFile, useYarn }?: {
+        vsixFile?: string;
+        useYarn?: boolean;
+    }): Promise<void>;
+    /**
+     * Install an extension from VS Code marketplace into the test instance
+     * @param id id of the extension to install
+     */
+    installFromMarketplace(id: string): Promise<void>;
+    /**
+     * Download the matching chromedriver for a given VS Code version
+     * @param vscodeVersion selected versio nof VSCode, default latest
+     */
+    downloadChromeDriver(vscodeVersion?: string): Promise<void>;
+    /**
+     * Performs all necessary setup: getting VSCode + ChromeDriver
+     * and packaging/installing extension into the test instance
+     *
+     * @param options Additional options for setting up the tests
+     */
+    setupRequirements(options?: SetupOptions): Promise<void>;
+    /**
+     * Performs requirements setup and runs extension tests
+     *
+     * @param testFilesPattern glob pattern for test files to run
+     * @param vscodeVersion version of VSCode to test against, defaults to latest
+     * @param setupOptions Additional options for setting up the tests
+     * @param runOptions Additional options for running the tests
+     *
+     * @returns Promise resolving to the mocha process exit code - 0 for no failures, 1 otherwise
+     */
+    setupAndRunTests(testFilesPattern: string, vscodeVersion?: string, setupOptions?: Omit<SetupOptions, "vscodeVersion">, runOptions?: Omit<RunOptions, "vscodeVersion">): Promise<number>;
+    /**
+     * Runs the selected test files in VS Code using mocha and webdriver
+     * @param testFilesPattern glob pattern for selected test files
+     * @param runOptions Additional options for running the tests
+     *
+     * @returns Promise resolving to the mocha process exit code - 0 for no failures, 1 otherwise
+     */
+    runTests(testFilesPattern: string, runOptions?: RunOptions): Promise<number>;
+}
 ```

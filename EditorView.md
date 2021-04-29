@@ -26,6 +26,16 @@ await editorView.closeAllEditors();
 const titles = await editorView.getOpenEditorTitles();
 ```
 
+#### Editor Actions
+```typescript
+// find an editor action button by title
+const button = await editorView.getAction('Open Changes');
+// also works for multiple editor groups, select the group by index, starting with 0 from the left
+const buttonFromSecondGroup = await editorView.getAction('More Actions...', 1);
+// get all visible action buttons, again you may specify a group index, default is 0
+const buttons = await editorView.getActions();
+```
+
 ### Editor Groups
 By default, all EditorView methods work with the first (left-most) editor group, except `closeAllEditors` and `getOpenEditorTitles` which by default work across all groups. You can use indices to target specific editor groups, or you can get handles to directly work with `EditorGroup` objects.
 

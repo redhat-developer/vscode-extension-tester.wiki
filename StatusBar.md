@@ -38,3 +38,11 @@ await statusbar.openLineSelection();
 // get current position as string (Ln X, Col Y)
 const posString = await statusbar.getCurrentPosition();
 ```
+
+#### Arbitrary Status Items
+```typescript
+// find a status item by title
+const item = await statusbar.getItem('Select Encoding');
+// get all status items as web elements
+const items = await statusbar.getItems();
+```

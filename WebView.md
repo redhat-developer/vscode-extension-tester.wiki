@@ -8,7 +8,7 @@ import { EditorView, WebView } from 'vscode-extension-tester';
 const webview = new EditorView().openEditor('webview-title');
 
 // using the constructor assuming the editor is opened
-const webview1 = new WebView(new EditorView(), 'webview-title');
+const webview1 = new WebView();
 ```
 
 #### Switching Context

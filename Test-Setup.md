@@ -99,6 +99,7 @@ Options:
   -u, --uninstall_extension                    Uninstall the extension after the test run (default: false)
   -m, --mocha_config <mocharc.js>              Path to Mocha configuration file
   -l, --log_level <level>                      Log messages from webdriver with a given level (default: "Info")
+  -f, --offline                                Attempt to run without internet connection, make sure to have all requirements downloaded (default: false)
   -h, --help                                   display help for command
 
 ```
@@ -120,7 +121,8 @@ Options:
   -u, --uninstall_extension                    Uninstall the extension after the test run (default: false)
   -m, --mocha_config <mocharc.js>              Path to Mocha configuration file
   -i, --install_dependencies                   Automatically install extensions your extension depends on (default: false)
-  -l, --log_level <level>                      Log messages from webdriver with a given level (default: "info")
+  -l, --log_level <level>                      Log messages from webdriver with a given level (default: "Info")
+  -f, --offline                                Attempt to run without internet connection, make sure to have all requirements downloaded (default: false)
   -h, --help                                   display help for command
 
 ```

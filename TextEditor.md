@@ -69,3 +69,9 @@ const selection = await editor.getSelection();
 // open the Find (search) widget
 const find = await editor.openFindWidget();
 ```
+
+#### Breakpoints
+```typescript
+// toggle breakpoint on a line with given number
+await editor.toggleBreakpoint(1);
+```

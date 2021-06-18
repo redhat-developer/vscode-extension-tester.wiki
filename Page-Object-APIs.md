@@ -19,6 +19,7 @@ See the individual page object pages below for quick usage guide. For complete A
 
 ##### Editor
  - [[ContentAssist]]
+ - [[FindWidget]]
  - [[TextEditor]]
  - [[EditorView]]
  - [[SettingsEditor]]
@@ -44,6 +45,8 @@ See the individual page object pages below for quick usage guide. For complete A
    - [[CustomTreeSection]]
    - [[ExtensionsViewSection]]
  - [[ViewTitlePart]]
+ - [[ScmView]]
+ - [[DebugView]]
 
 ##### Status Bar
  - [[StatusBar]]

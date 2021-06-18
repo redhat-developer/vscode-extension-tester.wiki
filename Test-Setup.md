@@ -155,12 +155,15 @@ export interface RunOptions {
     config?: string;
     /** logging level of the webdriver */
     logLevel?: VSBrowserLogLevel;
+    /** try to perform all setup without internet connection, needs all requirements pre-downloaded manually */
+    offline?: boolean;
 }
 /** defaults for the [[RunOptions]] */
 export declare const DEFAULT_RUN_OPTIONS: {
-    vscodeVersion: string;
-    settings: string;
-    logLevel: VSBrowserLogLevel;
+    vscodeVersion: 'latest',
+    settings: '',
+    logLevel: logging.Level.INFO,
+    offline: false
 };
 
 /**

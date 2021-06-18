@@ -55,3 +55,17 @@ const contentAssist = await editor.toggleContentAssist(true);
 // close content assist
 await editor.toggleContentAssist(false);
 ```
+
+#### Search for Text
+```typescript
+// get line number that contains some text
+const lineNum = await editor.getLineOfText('some text');
+// find and select text
+await editor.selectText('some text');
+// get selected text as string
+const text = await editor.getSelectedText();
+// get selection block as a page object
+const selection = await editor.getSelection();
+// open the Find (search) widget
+const find = await editor.openFindWidget();
+```

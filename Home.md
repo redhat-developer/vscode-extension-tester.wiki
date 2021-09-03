@@ -37,7 +37,7 @@ Find documentation about the Page Object APIs: [[Page-Object-APIs]].
 ## Opening Files and Folders
 Opening files and folders is basic functionality of VS Code.
 
-Since 4.2.0, the most convenient way to open files and folders is the `openResources` method in `VSBrowser`. Use it to open potentially multiple folders or files at the same time then waits for workbench to refresh. Files are opened in the editor, single folder will be opened directly in the explorer, multiple folders will be opened as a multi-workspace.
+Since 4.2.0, the most convenient way to open files and folders is the `openResources` method in `VSBrowser`. Use it to open potentially multiple folders or files at the same time (method also waits for workbench to refresh). Files are opened in the editor, single folder will be opened directly in the explorer, multiple folders will be opened as a multi-workspace.
 ```typescript
 await VSBrowser.openResources(`${path/to/folder1}`, ${path/to/file1}, ${path/to/folder2})
 ```

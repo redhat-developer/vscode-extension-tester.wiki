@@ -26,7 +26,7 @@ Download ChromeDriver binary
 
 Options:
   -s, --storage <storage>       Use this folder for all test resources
-  -c, --code_version <version>  Version of VSCode you want to run with the CromeDriver
+  -c, --code_version <version>  Version of VSCode you want to run with the ChromeDriver
   -t, --type <type>             Type of VSCode release (stable/insider)
   -h, --help                    display help for command
 ```

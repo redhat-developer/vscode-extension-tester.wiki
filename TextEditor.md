@@ -27,8 +27,10 @@ const numberOfLines = await editor.getNumberOfLines();
 await editor.setText('my fabulous text');
 // replace text at a given line number
 await editor.setTextAtLine(1, 'my fabulous line');
+// type text at the current coordinates
+await editor.typeText('I have the best text');
 // type text starting at given coordinates (line, column)
-await editor.typeText(1, 3, ' absolutely');
+await editor.typeTextAt(1, 3, ' absolutely');
 // format the whole document with built-in tools
 await editor.formatDocument();
 // get the current cursor coordinates as number array [x,y]

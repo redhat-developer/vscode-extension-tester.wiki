@@ -41,6 +41,8 @@ const coords = await editor.getCoordinates();
 const hasChanges = await editor.isDirty();
 // save the document
 await editor.save();
+// save as, this only opens the save prompt
+const prompt = await editor.saveAs();
 ```
 
 #### Get Document File Path

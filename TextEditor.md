@@ -79,3 +79,20 @@ const find = await editor.openFindWidget();
 // toggle breakpoint on a line with given number
 await editor.toggleBreakpoint(1);
 ```
+
+#### CodeLenses
+```typescript
+// get a code lens by (partial) text
+const lens = await editor.getCodeLens('my code lens text');
+// get code lens by index (zero-based from the top of the editor)
+const firstLens = await editor.getCodeLens(0);
+// get all code lenses
+const lenses = await editor.getCodeLenses();
+
+// now you can trigger the lens actions by clicking
+await lens.click();
+
+// or just get the text
+const text = await lens.getText();
+const tooltip = await lens.getTooltip();
+```

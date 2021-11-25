@@ -1,3 +1,5 @@
+/!\ DEPRECATED
+
 Dialog for opening/adding files and folders into workspace.
 
 #### Initialize

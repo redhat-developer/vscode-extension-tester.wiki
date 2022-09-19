@@ -9,7 +9,7 @@ import { Workbench } from 'vscode-extension-tester';
 const settingsEditor = await new Workbench().openSettings();
 
 // look for a setting named 'Auto Save' under 'Editor' category
-const setting = await settingsEditor.findSetting('Auto Save', 'Editor');
+const setting = await settingsEditor.findSetting('Auto Save', 'Files');
 ```
 
 #### Retrieve Information

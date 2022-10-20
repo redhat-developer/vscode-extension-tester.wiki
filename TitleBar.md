@@ -9,7 +9,7 @@ import { TitleBar } from 'vscode-extension-tester';
 const titleBar = new TitleBar();
 ```
 
-#### Item Retirieval
+#### Item Retrieval
 ```typescript
 // find if an item with title exists
 const exists = await titleBar.hasItem('File');

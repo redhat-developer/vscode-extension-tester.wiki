@@ -22,6 +22,9 @@ await terminalView.executeCommand('git status');
 
 #### Get Text
 Select all text and copy it to a variable. No formatting provided.
+
+- To allow copy text in terminal on macOS, you need to add specific setup in .vscode/settings.json `"terminal.integrated.copyOnSelection": true`
+
 ```typescript
 const text = await terminalView.getText();
 ```

@@ -2,6 +2,7 @@ VSCode Extension Tester is integrated with Mocha framework (as such requires Moc
 
 This is what a really simple test case might look like. Note that here we are only using pure webdriver. To use the provided page objects, see the [[Page-Object-APIs]].
 ```typescript
+import { assert } from 'chai';
 // import the webdriver and the high level browser wrapper
 import { VSBrowser, WebDriver } from 'vscode-extension-tester';
 

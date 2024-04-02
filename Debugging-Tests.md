@@ -40,4 +40,4 @@ We recommend using separate mocha configuration files for running, and debugging
 
 To learn more about mocha configuration, check [[Mocha-Configuration]].
 
-An example debugging setup can be found in [helloworld-sample](../tree/master/sample-projects/helloworld-sample).
+An example debugging setup can be found in [helloworld-extester](../tree/main/examples/helloworld-extester).

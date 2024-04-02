@@ -1,7 +1,7 @@
 ![actionControl](https://user-images.githubusercontent.com/4181232/56589258-27bb1900-65e5-11e9-9aef-7643f44697f4.png)
 
 #### Look up the ActionsControl by title
-Import and find the control through activity bar 
+Import and find the control through activity bar
 ```typescript
 import { ActivityBar, ActionsControl } from 'vscode-extension-tester';
 ...

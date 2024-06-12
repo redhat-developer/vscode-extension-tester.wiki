@@ -19,7 +19,7 @@ const message = await notification.getMessage();
 // get the type (error/warning/info)
 const type = await notification.getType();
 // get the source as string, if shown
-const source = await notification getSource();
+const source = await notification.getSource();
 // find if there is an active progress bar
 const hasProgress = await notification.hasProgress();
 ```

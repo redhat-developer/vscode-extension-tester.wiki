@@ -2,7 +2,7 @@
 
 #### Lookup
 
-Settings editor can be opened through variety of ways, recommended way is using the [[Workbench]] class:
+Settings editor can be opened through variety of ways, recommended way is using the \[\[Workbench]] class:
 
 ```typescript
 import { Workbench, SettingsEditor } from 'vscode-extension-tester'
@@ -12,7 +12,7 @@ const settingsEditor = await new Workbench().openSettings();
 
 #### Find a Setting Item in the Editor
 
-Search for a setting with a given name and category, see more about the [[Setting]] object:
+Search for a setting with a given name and category, see more about the \[\[Setting]] object:
 
 ```typescript
 // look for a setting named 'Auto Save' under 'Editor' category

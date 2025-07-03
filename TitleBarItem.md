@@ -15,4 +15,4 @@ const item = await new TitleBar().getItem("File");
 const contextMenu = item.select();
 ```
 
-The rest of the functionality is exactly the same as other menu items, like [[ContextMenuItem]].
+The rest of the functionality is exactly the same as other menu items, like \[\[ContextMenuItem]].

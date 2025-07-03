@@ -4,9 +4,9 @@ Since this framework is using Mocha programmatically, we lose certain ways to co
 
 Extester supports three formats of mocha config files:
 
-- javascript file (.js)
-- json file (.json)
-- yaml file (.yml | .yaml)
+*   javascript file (.js)
+*   json file (.json)
+*   yaml file (.yml | .yaml)
 
 When using a JS file, make sure the options object is being exported as demonstrated [here](https://github.com/mochajs/mocha/blob/master/example/config/.mocharc.js).
 

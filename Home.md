@@ -11,30 +11,30 @@ As such there are two major parts to the project:
 
 The first part automates all the steps necessary to launch UI tests of your VSCode extension:
 
-- Download a test instance of VS Code
-- Download the appropriate version of ChromeDriver
-- Package and install your extension into the VS Code instance
-- Launch the VS Code instance using webdriver
-- Run your tests
+*   Download a test instance of VS Code
+*   Download the appropriate version of ChromeDriver
+*   Package and install your extension into the VS Code instance
+*   Launch the VS Code instance using webdriver
+*   Run your tests
 
-Find more about the test setup: [[Test-Setup]]
+Find more about the test setup: \[\[Test-Setup]]
 
-See how to change the Mocha test runner configuration: [[Mocha-Configuration]] and
-also how to enable code coverage using the c8 tool [[CodeCoverage]]
+See how to change the Mocha test runner configuration: \[\[Mocha-Configuration]] and
+also how to enable code coverage using the c8 tool \[\[CodeCoverage]]
 
-Once the setup is complete, check out the sample test file: [[Writing-Simple-Tests]].
+Once the setup is complete, check out the sample test file: \[\[Writing-Simple-Tests]].
 
-Debugging UI tests from VSCode: [[Debugging-Tests]]
+Debugging UI tests from VSCode: \[\[Debugging-Tests]]
 
----
+***
 
 ## Page Object APIs
 
 Once your tests are set up and running, you may use the convenient page object API to handle parts of VSCode without sifting through its DOM. Though, if using pure webdriver is preferred, all the webdriver APIs are exported as well.
 
-Find documentation about the Page Object APIs: [[Page-Object-APIs]].
+Find documentation about the Page Object APIs: \[\[Page-Object-APIs]].
 
----
+***
 
 ## Opening Files and Folders
 
@@ -44,10 +44,10 @@ Opening files and folders is a fundamental part of automating interactions in VS
 
 This method allows you to open one or more files and folders, **and optionally wait for additional conditions** once the workbench is loaded. It automatically waits for the workbench to be ready after opening resources.
 
-- **Single folder**: Opens the folder in the explorer.
-- **Multiple folders**: Opens a multi-root workspace.
-- **Files**: Opens each file in a new editor tab.
-- **Wait function** _(optional)_: Can be passed as the last argument (sync or async) and will be executed after the workbench is ready.
+*   **Single folder**: Opens the folder in the explorer.
+*   **Multiple folders**: Opens a multi-root workspace.
+*   **Files**: Opens each file in a new editor tab.
+*   **Wait function** *(optional)*: Can be passed as the last argument (sync or async) and will be executed after the workbench is ready.
 
 > **Tip:** Use **absolute paths** to avoid issues. Relative paths are resolved based on the current working directory (`process.cwd()`).
 

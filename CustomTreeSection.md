@@ -1,6 +1,6 @@
 ![customTree](https://user-images.githubusercontent.com/4181232/65507524-6e7fa880-dece-11e9-93a5-e6ead75afc4e.png)
 
-The 'custom' tree section, usually contributed by extensions as TreeView. All The behavior is defined by the general [[ViewSection]] class.
+The 'custom' tree section, usually contributed by extensions as TreeView. All The behavior is defined by the general \[\[ViewSection]] class.
 
 #### Lookup
 

@@ -11,7 +11,7 @@ const editor = new CustomEditor();
 
 #### Webview
 
-The whole editor is serviced by a [[WebView]], we just need to get a reference to it.
+The whole editor is serviced by a \[\[WebView]], we just need to get a reference to it.
 
 ```typescript
 const webview = editor.getWebView();

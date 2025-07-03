@@ -2,26 +2,29 @@ The ExTester offers both CLI and API to perform all the setup actions. That way 
 
 ## Useful ENV variables
 
-- `CODE_VERSION` - can be used to set version of VS Code you want to run with the appropriate ChromeDriver version
+*   `CODE_VERSION` - can be used to set version of VS Code you want to run with the appropriate ChromeDriver version
 
-  ```shell
-  export CODE_VERSION="1.84.2"
-  ```
+    ```shell
+    export CODE_VERSION="1.84.2"
+    ```
 
-- `TEST_RESOURCES` - can be used to set folder used for all test resources, by default `$TMPDIR/test-resources` (value of `$TMPDIR` differs based on operating system)
+*   `TEST_RESOURCES` - can be used to set folder used for all test resources, by default `$TMPDIR/test-resources` (value of `$TMPDIR` differs based on operating system)
 
-  ```shell
-  export TEST_RESOURCES="./test-folder"
-  ```
+    ```shell
+    export TEST_RESOURCES="./test-folder"
+    ```
 
-- `HTTP_PROXY` - can be used to route http request over a prox for downloading VSCode and Chromium driver.
-- `EXTENSIONS_FOLDER` - configuring the [extension path](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#_where-are-extensions-installed) where extensions are installed/loaded.
-- `EXTENSION_DEV_PATH` - The [developer extension](https://vscode-docs.readthedocs.io/en/stable/extensions/debugging-extensions/) that is loaded under development.
-- `HTTPS_TLS_REJECT_UNAUTHORIZED ` - Disable TLS check when downloading VSCode and Chromium driver. '0' is disabled and '1' is enabled, this setting aligns with [`NODE_TLS_REJECT_UNAUTHORIZED`](https://nodejs.org/api/cli.html#node_tls_reject_unauthorizedvalue).
+*   `HTTP_PROXY` - can be used to route http request over a prox for downloading VSCode and Chromium driver.
 
-  ```shell
-  export HTTPS_TLS_REJECT_UNAUTHORIZED="0"
-  ```
+*   `EXTENSIONS_FOLDER` - configuring the [extension path](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#_where-are-extensions-installed) where extensions are installed/loaded.
+
+*   `EXTENSION_DEV_PATH` - The [developer extension](https://vscode-docs.readthedocs.io/en/stable/extensions/debugging-extensions/) that is loaded under development.
+
+*   `HTTPS_TLS_REJECT_UNAUTHORIZED ` - Disable TLS check when downloading VSCode and Chromium driver. '0' is disabled and '1' is enabled, this setting aligns with [`NODE_TLS_REJECT_UNAUTHORIZED`](https://nodejs.org/api/cli.html#node_tls_reject_unauthorizedvalue).
+
+    ```shell
+    export HTTPS_TLS_REJECT_UNAUTHORIZED="0"
+    ```
 
 ## Using the CLI
 
@@ -172,21 +175,21 @@ The ExTester implements a caching mechanism for both VS Code and ChromeDriver do
 
 #### Default Caching Behavior
 
-1. **Resource Caching**:
-   - When downloading, archives are saved with version-specific names (e.g., `1.84.2-stable.zip` for VS Code, `114.0.5735.90-chromedriver_win32.zip` for ChromeDriver)
-   - Before downloading, the system checks if a matching version exists in the cache
-   - If found in cache, the download is skipped and the cached archive is unpacked
-   - The archive is preserved for future use
+1.  **Resource Caching**:
+    *   When downloading, archives are saved with version-specific names (e.g., `1.84.2-stable.zip` for VS Code, `114.0.5735.90-chromedriver_win32.zip` for ChromeDriver)
+    *   Before downloading, the system checks if a matching version exists in the cache
+    *   If found in cache, the download is skipped and the cached archive is unpacked
+    *   The archive is preserved for future use
 
-#### Using --no_cache
+#### Using --no\_cache
 
 When the `--no_cache` option is enabled:
 
-1. **Resource Behavior**:
-   - Always downloads a fresh copy of the archive
-   - Saves it with a generic filename (e.g., `stable.zip` for VS Code, `chromedriver_win32.zip` for ChromeDriver)
-   - After unpacking, the downloaded archive is removed
-   - Note: If a version is already unpacked, it will be reused even with --no_cache to avoid unnecessary unpacking
+1.  **Resource Behavior**:
+    *   Always downloads a fresh copy of the archive
+    *   Saves it with a generic filename (e.g., `stable.zip` for VS Code, `chromedriver_win32.zip` for ChromeDriver)
+    *   After unpacking, the downloaded archive is removed
+    *   Note: If a version is already unpacked, it will be reused even with --no\_cache to avoid unnecessary unpacking
 
 > **NOTE:** `Unpacked` refers to the extracted VS Code and ChromeDriver executables that are ready to run, stored separately from their downloaded archives. This is a critical distinction to understand when working with ExTester's caching system.
 
